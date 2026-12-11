@@ -46,29 +46,32 @@ def main_loop_to_train():
         print("value of i : ", i)
 
         sum_output = inputs[i][0]*weights[0] + inputs[i][1]*weights[1] + bias
-        difference_output = outputs[i] - sum_output
 
         print("value of sum_output : ", sum_output)
-        print("value of difference_output: ", difference_output)
 
         # Apply activation function
-        if difference_output > 0 :
+        if sum_output > 0 :
             activ_out = 1
-        elif difference_output <= 0:
+        elif sum_output <= 0:
             activ_out = 0
 
         print("value of activ_out : ", activ_out)
+
+        difference_output = outputs[i] - sum_output
+        print("value of difference_output: ", difference_output)
         
         # update weights
-        weights[0] = weights[0] - u*activ_out*inputs[i][0]
-        weights[1] = weights[1] - u*activ_out*inputs[i][1]
+        weights[0] = weights[0] + u*difference_output*inputs[i][0]
+        weights[1] = weights[1] + u*difference_output*inputs[i][1]
 
         print("updated weights : ", weights)
 
         # update bias
-        bias = bias - u*activ_out
+        bias = bias + u*difference_output
 
         print("updated bias : ", bias)
+
+        print("*" * 20)
 
         epoches -= 1
         i+=1
