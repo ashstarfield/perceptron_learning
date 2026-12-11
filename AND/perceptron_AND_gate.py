@@ -11,12 +11,7 @@
 
 # What do we need? We need an input layer and a neuron -> consists of an adder and a step function(or other activation functions)
 
-# Input Layer - Consists of Inputs (ofcourse) and a Bias - same for all the operations. What changes? we change the weights and bias
-# with the progerssive learning - what happens to the inputs? it remains same for a single layered perceptron
-# we just add a loop that create a domain of learning/ a repeated space for the perceptron to learn progressively.
-
-
-
+# This is the main loop that runs the entire learning sequence.
 def main_loop_to_train():
 
     # So Lets Define our weights and bias
@@ -30,18 +25,23 @@ def main_loop_to_train():
     # learning rate
     u = 0.8
 
-    epoches = 20
+    # 20 epoches are fine here, the model converges after 16 steps only
+    epoches = 5
 
     activ_out = 0
 
     i = 0 # counter to parse the input n loop
+    turn = 0 # which turn is going on -> turn = total number of times the training is being performed
 
     while epoches > 0:
         # this is to iterate the input loop, if the counter goes over 4 return to 0, this goes up till the learning is going on
-        print("epoch going on : ", epoches)
-
+        
         if i > 3:
             i = 0
+            epoches -= 1
+
+        print("epoch going on : ", epoches)
+        print("turn going on : " , turn)
 
         print("value of i : ", i)
 
@@ -57,7 +57,7 @@ def main_loop_to_train():
 
         print("value of activ_out : ", activ_out)
 
-        difference_output = outputs[i] - sum_output
+        difference_output = outputs[i] - activ_out
         print("value of difference_output: ", difference_output)
         
         # update weights
@@ -73,8 +73,8 @@ def main_loop_to_train():
 
         print("*" * 20)
 
-        epoches -= 1
         i+=1
+        turn += 1
 
     return [bias, weights]
         

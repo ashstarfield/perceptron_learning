@@ -1,5 +1,12 @@
 # This is the main class from where the user selects the input- which perceptron they want to run and then proceeds to proviode
-# the input
+# the user input
+
+
+# What is the perceptron and how does it look like
+# Input Layer - Consists of Inputs (ofcourse) and a Bias - same for all the operations. What changes? we change the weights and bias
+# with the progerssive learning - what happens to the inputs? it remains same for a single layered perceptron
+# we just add a loop that create a domain of learning/ a repeated space for the perceptron to learn progressively.
+
 
 # Import all the perceptrons
 import AND.perceptron_AND_gate
@@ -27,10 +34,10 @@ def main():
 
     if val == 1:
         AND.perceptron_AND_gate.perceptron_AND()
-    # elif val == 2:
-    #     OR.perceptron_OR_gate
-    # elif val == 3:
-    #     NOT.perceptron_NOT_gate
+    elif val == 2:
+        OR.perceptron_OR_gate.perceptron_OR()
+    elif val == 3:
+        NOT.perceptron_NOT_gate.perceptron_NOT()
     
     
 
